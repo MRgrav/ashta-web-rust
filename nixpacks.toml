@@ -8,7 +8,7 @@ NIXPACKS_NO_MUSL = "1"
 nixPkgs = ["...", "pkg-config", "openssl"]
 
 [phases.build]
-cmds = ["cargo build --release"]
+cmds = ["cargo build --release", "cp target/release/rusty ./rusty"]
 
 [start]
-cmd = "./target/release/rusty"
+cmd = "./rusty"
