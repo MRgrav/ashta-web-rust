@@ -1,0 +1,16 @@
+[variables]
+# Pin Rust 1.99+ required by laravel-rust
+NIXPACKS_RUST_VERSION = "1.99.0"
+# Disable musl static linking so OpenSSL/database crates compile cleanly
+NIXPACKS_NO_MUSL = "1"
+
+[phases.setup]
+# Keep default Rust packages ("...") and add OpenSSL/pkg-config
+nixPkgs = ["...", "pkg-config", "openssl"]
+
+[phases.build]
+cmds = ["cargo build --release"]
+
+[start]
+# Run compiled migrations, then start the server on port 8000
+cmd = "./target/release/rusty"
