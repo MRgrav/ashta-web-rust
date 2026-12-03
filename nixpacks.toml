@@ -11,4 +11,4 @@ nixPkgs = ["...", "pkg-config", "openssl"]
 cmds = ["cargo build --release", "cp target/release/rusty ./rusty"]
 
 [start]
-cmd = "./rusty"
+cmd = "./rusty --host 0.0.0.0 --port 8009"

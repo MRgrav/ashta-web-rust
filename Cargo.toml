@@ -27,3 +27,9 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+[profile.release]
+# opt-level = 2 # Nearly as fast as level 3, compiles noticeably quicker
+# lto = false # Disables slow cross-crate link-time optimization
+codegen-units = 16 # Allows parallel code generation
+strip = true # Strips debug symbols for a smaller binary
