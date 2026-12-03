@@ -16,4 +16,5 @@
 .env
 /.cargo/config.local.toml
 
+/old/*
 /old
